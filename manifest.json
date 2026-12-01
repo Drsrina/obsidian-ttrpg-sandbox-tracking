@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-sandbox-bastion-tracker",
+  "name": "Sandbox & Bastion Tracker",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Rastreador visual, modular e editável de sandbox, bastiões, calendário, atividades, tropas em massa e referências d20.",
+  "author": "Drysrina",
+  "isDesktopOnly": false
+}
