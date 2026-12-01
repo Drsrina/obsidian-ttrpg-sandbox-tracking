@@ -1,4 +1,20 @@
+# Dependências e build
 node_modules/
 main.js
+*.js.map
+
+# Dados locais e configurações do Obsidian
+data.json
+.obsidian/
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+
+# Logs e arquivos de sistema
 *.log
+npm-debug.log*
 .DS_Store
+Thumbs.db

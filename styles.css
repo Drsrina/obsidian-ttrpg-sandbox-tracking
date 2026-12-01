@@ -453,6 +453,12 @@
   .sbt-cal-month-grid {
     grid-template-columns: repeat(3, minmax(90px, 1fr));
   }
+
+  .sbt-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
 }
 
 .sbt-cal-cell {
