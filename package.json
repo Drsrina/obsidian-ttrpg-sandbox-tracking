@@ -1,6 +1,6 @@
 {
   "name": "obsidian-sandbox-bastion-tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rastreador visual, modular e editável de sandbox e bastiões para Obsidian",
   "main": "main.js",
   "scripts": {

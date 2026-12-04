@@ -49,5 +49,32 @@ export class SandboxSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           })
       );
+
+    containerEl.createEl("h3", { text: "Consulta D&D 5e (PT-BR)" });
+
+    new Setting(containerEl)
+      .setName("Pasta da Consulta D&D 5e (PT-BR)")
+      .setDesc("Pasta no cofre onde toda a estrutura de pastas e arquivos .md de dnd5e-consulta-ptbr será criada.")
+      .addText((text) =>
+        text
+          .setPlaceholder("dnd5e-consulta-ptbr")
+          .setValue(this.plugin.settings.dnd5eFolder)
+          .onChange(async (value) => {
+            this.plugin.settings.dnd5eFolder = value.trim() || "dnd5e-consulta-ptbr";
+            await this.plugin.saveSettings();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName("Criar notas da Consulta D&D 5e automaticamente")
+      .setDesc("Cria automaticamente as pastas e arquivos .md faltantes de dnd5e-consulta-ptbr ao iniciar o plugin (sem sobrescrever edições existentes).")
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.autoCreateDnd5eDocs)
+          .onChange(async (value) => {
+            this.plugin.settings.autoCreateDnd5eDocs = value;
+            await this.plugin.saveSettings();
+          })
+      );
   }
 }

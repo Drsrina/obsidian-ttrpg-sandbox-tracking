@@ -3,6 +3,8 @@ export interface SandboxSettings {
   activeBastion: string;
   referenceFolder: string;
   autoCreateReferenceDocs: boolean;
+  dnd5eFolder: string;
+  autoCreateDnd5eDocs: boolean;
 }
 
 export const DEFAULT_SETTINGS: SandboxSettings = {
@@ -10,6 +12,8 @@ export const DEFAULT_SETTINGS: SandboxSettings = {
   activeBastion: "Bastião Principal",
   referenceFolder: "Bastiões/_Referências",
   autoCreateReferenceDocs: true,
+  dnd5eFolder: "dnd5e-consulta-ptbr",
+  autoCreateDnd5eDocs: true,
 };
 
 export interface InhabitantCounts {

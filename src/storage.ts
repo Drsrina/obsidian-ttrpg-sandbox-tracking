@@ -13,6 +13,7 @@ import {
   DEADLINES_AND_PRICES_REFERENCE_MD,
   MASS_COMBAT_REFERENCE_MD,
 } from "./references";
+import { DND5E_CONSULTA_DOCS } from "virtual:dnd5e-consulta-ptbr";
 
 export function sanitizeFileName(name: string): string {
   return name.replace(/[\\/:*?"<>|]/g, "-").trim() || "Sem Nome";
@@ -110,6 +111,55 @@ export class BastionStorage {
       `${refFolder}/Referência - Prazos e Preços de NPCs.md`,
       DEADLINES_AND_PRICES_REFERENCE_MD
     );
+  }
+
+  async ensureDnd5eDocs(
+    overwrite = false
+  ): Promise<{ created: number; updated: number; skipped: number }> {
+    const baseFolder = normalizePath(this.settings.dnd5eFolder || "dnd5e-consulta-ptbr");
+    const ensuredFolders = new Set<string>();
+    const ensureFolderCached = async (folderPath: string) => {
+      const normalized = normalizePath(folderPath);
+      if (ensuredFolders.has(normalized)) return;
+      await this.ensureFolder(normalized);
+      ensuredFolders.add(normalized);
+    };
+
+    await ensureFolderCached(baseFolder);
+
+    let created = 0;
+    let updated = 0;
+    let skipped = 0;
+
+    for (const doc of DND5E_CONSULTA_DOCS) {
+      const targetPath = normalizePath(`${baseFolder}/${doc.path}`);
+      const parentDir = targetPath.split("/").slice(0, -1).join("/");
+      if (parentDir) {
+        await ensureFolderCached(parentDir);
+      }
+
+      const existing = this.app.vault.getAbstractFileByPath(targetPath);
+      if (existing instanceof TFile) {
+        if (overwrite) {
+          const current = await this.app.vault.read(existing);
+          if (current !== doc.content) {
+            await this.app.vault.modify(existing, doc.content);
+            updated += 1;
+          } else {
+            skipped += 1;
+          }
+        } else {
+          skipped += 1;
+        }
+      } else if (!existing) {
+        await this.app.vault.create(targetPath, doc.content);
+        created += 1;
+      } else {
+        skipped += 1;
+      }
+    }
+
+    return { created, updated, skipped };
   }
 
   async listBastions(): Promise<string[]> {
